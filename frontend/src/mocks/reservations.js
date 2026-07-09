@@ -1,0 +1,42 @@
+export const reservations = [
+    {
+        id: 1,
+        spaceId: 1,
+        spaceName: "Sala Creativa Norte",
+        spaceImage: "https://picsum.photos/seed/space1/400/250",
+        date: "2026-07-10",
+        time: "10:00",
+        status: "confirmada", // pendiente | confirmada | finalizada | cancelada
+        hasReview: false,
+    },
+    {
+        id: 2,
+        spaceId: 2,
+        spaceName: "Escritorio Flex Centro",
+        spaceImage: "https://picsum.photos/seed/space2/400/250",
+        date: "2026-07-05",
+        time: "09:00",
+        status: "finalizada",
+        hasReview: false,
+    },
+    {
+        id: 3,
+        spaceId: 1,
+        spaceName: "Sala Creativa Norte",
+        spaceImage: "https://picsum.photos/seed/space1/400/250",
+        date: "2026-06-28",
+        time: "14:00",
+        status: "cancelada",
+        hasReview: false,
+    },
+    {
+        id: 4,
+        spaceId: 2,
+        spaceName: "Escritorio Flex Centro",
+        spaceImage: "https://picsum.photos/seed/space2/400/250",
+        date: "2026-06-15",
+        time: "13:00",
+        status: "finalizada",
+        hasReview: true,
+    },
+];

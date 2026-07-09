@@ -7,6 +7,7 @@ import { UsersModule } from './users/users.module';
 import { SpacesModule } from './spaces/spaces.module';
 import { ReservationsModule } from './reservations/reservations.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { ReviewsModule } from './reviews/reviews.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { PrismaModule } from './prisma/prisma.module';
     SpacesModule,
     ReservationsModule,
     PrismaModule,
+    ReviewsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

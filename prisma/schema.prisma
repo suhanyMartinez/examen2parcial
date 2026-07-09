@@ -21,6 +21,9 @@ model User {
   role         String        @default("USER")
   status       Boolean       @default(true)
   reservations Reservation[]
+  favorites    Favorite[]
+  reviews      Review[]
+  notifications Notification[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 }
@@ -35,6 +38,8 @@ model Space {
   imageUrl     String?
   status       Boolean       @default(true)
   reservations Reservation[]
+  favorites    Favorite[]
+  reviews      Review[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 }
@@ -53,4 +58,44 @@ model Reservation {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Favorite {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  spaceId   Int
+
+  user      User     @relation(fields: [userId], references: [id])
+  space     Space    @relation(fields: [spaceId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, spaceId])
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  spaceId   Int
+  rating    Int
+  comment   String?
+
+  user      User     @relation(fields: [userId], references: [id])
+  space     Space    @relation(fields: [spaceId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, spaceId])
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  message   String
+  read      Boolean  @default(false)
+
+  user      User     @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
 }
